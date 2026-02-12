@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: csv-importer-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - csv-importer-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: csv-importer-api
+    environment:
+      NODE_ENV: development
+      PORT: 5300
+      MONGODB_URI: mongodb://admin:password@mongodb:27017/csv-importer?authSource=admin
+    ports:
+      - "5300:5300"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - csv-importer-network
+    command: pnpm run dev
+
+volumes:
+  mongodb_data:
+
+networks:
+  csv-importer-network:
+    driver: bridge

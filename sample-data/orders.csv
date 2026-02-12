@@ -1,0 +1,6 @@
+orderId,customerId,orderDate,totalAmount,status,items
+ORD001,CUST001,2024-01-15,150.50,delivered,"[{""productName"":""Widget A"",""quantity"":2,""unitPrice"":75.25}]"
+ORD002,CUST002,2024-01-20,320.00,shipped,"[{""productName"":""Widget B"",""quantity"":1,""unitPrice"":150},{""productName"":""Widget C"",""quantity"":2,""unitPrice"":85}]"
+ORD003,CUST001,2024-02-01,89.99,pending,"[{""productName"":""Widget D"",""quantity"":3,""unitPrice"":29.99}]"
+ORD004,CUST003,2024-02-05,450.75,confirmed,"[{""productName"":""Widget E"",""quantity"":1,""unitPrice"":450.75}]"
+ORD005,CUST004,2024-02-10,210.00,delivered,"[{""productName"":""Widget F"",""quantity"":2,""unitPrice"":105}]"
